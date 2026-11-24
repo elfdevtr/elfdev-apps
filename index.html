@@ -227,17 +227,27 @@
 </main>
 <script>
   document.getElementById("y").textContent = new Date().getFullYear();
-  // TikTok/Instagram in-app browsers on Android often keep play.google.com inside
-  // the webview. An intent:// link opens the Play Store app directly, and falls
-  // back to the normal web page if the Play Store isn't installed.
-  if (/Android/i.test(navigator.userAgent)) {
-    document.querySelectorAll("a[data-pkg]").forEach(function (a) {
-      var web = a.href;
-      a.href = "intent://details?id=" + a.dataset.pkg +
+  // UTM tags show up in Play Console under "Tracked channels (UTM)", so installs
+  // from this page can be counted per source. The source defaults to TikTok; add
+  // ?s=instagram (or similar) to the page URL to tag traffic from elsewhere.
+  var source = (new URLSearchParams(location.search).get("s") || "tiktok")
+    .toLowerCase().replace(/[^a-z0-9_-]/g, "") || "tiktok";
+  var referrer = encodeURIComponent(
+    "utm_source=" + source + "&utm_medium=bio_link&utm_campaign=elfdev_links");
+  var android = /Android/i.test(navigator.userAgent);
+
+  document.querySelectorAll("a[data-pkg]").forEach(function (a) {
+    var query = "details?id=" + a.dataset.pkg + "&referrer=" + referrer;
+    var web = "https://play.google.com/store/apps/" + query;
+    // TikTok/Instagram in-app browsers on Android often keep play.google.com inside
+    // the webview. An intent:// link opens the Play Store app directly, and falls
+    // back to the normal web page if the Play Store isn't installed.
+    a.href = android
+      ? "intent://" + query +
         "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
-        encodeURIComponent(web) + ";end";
-    });
-  }
+        encodeURIComponent(web) + ";end"
+      : web;
+  });
 </script>
 </body>
 </html>
