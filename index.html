@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>elfdev · Uygulamalarımız</title>
+<meta name="description" content="elfdev uygulamaları: Ostrichoo, Wordora, Netimo, Namaz Vakti ve Wave2Me. Google Play'den ücretsiz indir.">
+<meta name="theme-color" content="#0f1024">
+<meta property="og:type" content="website">
+<meta property="og:title" content="elfdev · Uygulamalarımız">
+<meta property="og:description" content="Öğrenmeye, sevdiklerine bağlı kalmaya ve günlük hayatı kolaylaştırmaya yardımcı uygulamalar.">
+<meta property="og:image" content="icons/com.elfdev.devekusu.png">
+<link rel="icon" href="icons/com.elfdev.devekusu.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1024;
+    --card: rgba(255, 255, 255, 0.06);
+    --card-hover: rgba(255, 255, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #f4f3ff;
+    --muted: #a9a8c7;
+    --accent: #7cf2b0;
+    --accent-2: #8f7cff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* soft colour glows behind everything */
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 70vmax; height: 70vmax;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    z-index: -1;
+    pointer-events: none;
+  }
+  body::before { background: var(--accent-2); top: -35vmax; left: -25vmax; }
+  body::after  { background: #ff7cb5; bottom: -40vmax; right: -30vmax; opacity: 0.22; }
+
+  main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: calc(40px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .logo {
+    width: 84px; height: 84px;
+    margin: 0 auto 14px;
+    border-radius: 26px;
+    display: grid; place-items: center;
+    font-size: 30px; font-weight: 800; letter-spacing: -1px;
+    color: #0f1024;
+    background: linear-gradient(135deg, var(--accent), #7cd8f2 50%, var(--accent-2));
+    box-shadow: 0 12px 40px rgba(143, 124, 255, 0.35);
+  }
+  h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+  .tagline { color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: 6px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 14px; padding: 6px 12px;
+    font-size: 12.5px; font-weight: 600; color: var(--accent);
+    background: rgba(124, 242, 176, 0.1);
+    border: 1px solid rgba(124, 242, 176, 0.25);
+    border-radius: 999px;
+  }
+
+  .apps { list-style: none; display: grid; gap: 14px; }
+  .app {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    text-decoration: none; color: inherit;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    animation: rise .5s ease both;
+  }
+  .app:hover { background: var(--card-hover); border-color: rgba(255,255,255,0.18); transform: translateY(-2px); }
+  .app:active { transform: scale(0.985); }
+  .row { display: flex; align-items: center; gap: 14px; }
+  .app img {
+    width: 68px; height: 68px; flex-shrink: 0;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .info { min-width: 0; }
+  .chip {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 6px; margin-bottom: 5px;
+    color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 14%, transparent);
+  }
+  .name { font-size: 17px; font-weight: 700; line-height: 1.25; }
+  .desc { font-size: 13.5px; color: var(--muted); line-height: 1.45; margin-top: 3px; }
+
+  .cta {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 15px; font-weight: 700;
+    color: #0f1024;
+    background: linear-gradient(90deg, var(--accent), #7cd8f2);
+  }
+  .cta svg { width: 18px; height: 18px; }
+
+  footer { text-align: center; margin-top: 28px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .apps li:nth-child(2) .app { animation-delay: .05s; }
+  .apps li:nth-child(3) .app { animation-delay: .1s; }
+  .apps li:nth-child(4) .app { animation-delay: .15s; }
+  .apps li:nth-child(5) .app { animation-delay: .2s; }
+  .apps li:nth-child(6) .app { animation-delay: .25s; }
+  @media (prefers-reduced-motion: reduce) { .app { animation: none; transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo" aria-hidden="true">elf</div>
+    <h1>elfdev</h1>
+    <p class="tagline">Öğrenmeye, sevdiklerine bağlı kalmaya ve günlük hayatı kolaylaştırmaya yardımcı uygulamalar</p>
+    <span class="badge">● Tümü Google Play'de ücretsiz</span>
+  </header>
+
+  <ul class="apps">
+    <li>
+      <a class="app" data-pkg="com.elfdev.devekusu" href="https://play.google.com/store/apps/details?id=com.elfdev.devekusu">
+        <div class="row">
+          <img src="icons/com.elfdev.devekusu.png" alt="" width="68" height="68">
+          <div class="info">
+            <span class="chip" style="--c:#ffc36b">Oyun</span>
+            <div class="name">Ostrichoo: Deve Kuşu Yarışı</div>
+            <p class="desc">Deve kuşuna atla, kedi, köpek ya da kuşla rakiplerini geç ve birinci ol!</p>
+          </div>
+        </div>
+        <span class="cta"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11.2 6.4 8.8-8.8Zm3.6-3.6 2.7 1.5c.8.5.8 1.6 0 2.1l-2.7 1.5L15.9 12l2.6-2.5ZM6.1 2.1l11.2 6.4-2.4 2.4-8.8-8.8Z"/></svg>Google Play'de indir</span>
+      </a>
+    </li>
+    <li>
+      <a class="app" data-pkg="com.elf.wordora_en" href="https://play.google.com/store/apps/details?id=com.elf.wordora_en">
+        <div class="row">
+          <img src="icons/com.elf.wordora_en.png" alt="" width="68" height="68">
+          <div class="info">
+            <span class="chip" style="--c:#7cd8f2">Eğitim</span>
+            <div class="name">Wordora: İngilizce Kelime Ezber</div>
+            <p class="desc">Kelime kartları ve testlerle İngilizce kelime ezberle. Oxford 3000-5000, A1-C1.</p>
+          </div>
+        </div>
+        <span class="cta"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11.2 6.4 8.8-8.8Zm3.6-3.6 2.7 1.5c.8.5.8 1.6 0 2.1l-2.7 1.5L15.9 12l2.6-2.5ZM6.1 2.1l11.2 6.4-2.4 2.4-8.8-8.8Z"/></svg>Google Play'de indir</span>
+      </a>
+    </li>
+    <li>
+      <a class="app" data-pkg="com.elf.wordora_ko" href="https://play.google.com/store/apps/details?id=com.elf.wordora_ko">
+        <div class="row">
+          <img src="icons/com.elf.wordora_ko.png" alt="" width="68" height="68">
+          <div class="info">
+            <span class="chip" style="--c:#7cd8f2">Eğitim</span>
+            <div class="name">Wordora: Korece Kelime</div>
+            <p class="desc">TOPIK 1–6 seviyelerinde Korece kelime öğren, okunuşunu gör, sınav ol.</p>
+          </div>
+        </div>
+        <span class="cta"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11.2 6.4 8.8-8.8Zm3.6-3.6 2.7 1.5c.8.5.8 1.6 0 2.1l-2.7 1.5L15.9 12l2.6-2.5ZM6.1 2.1l11.2 6.4-2.4 2.4-8.8-8.8Z"/></svg>Google Play'de indir</span>
+      </a>
+    </li>
+    <li>
+      <a class="app" data-pkg="com.elfdev.netimo" href="https://play.google.com/store/apps/details?id=com.elfdev.netimo">
+        <div class="row">
+          <img src="icons/com.elfdev.netimo.png" alt="" width="68" height="68">
+          <div class="info">
+            <span class="chip" style="--c:#b3a6ff">Sınav</span>
+            <div class="name">Netimo: Deneme ve Net Takibi</div>
+            <p class="desc">Deneme netlerini, günlük soru çözümünü ve yanlış konularını tek yerden takip et.</p>
+          </div>
+        </div>
+        <span class="cta"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11.2 6.4 8.8-8.8Zm3.6-3.6 2.7 1.5c.8.5.8 1.6 0 2.1l-2.7 1.5L15.9 12l2.6-2.5ZM6.1 2.1l11.2 6.4-2.4 2.4-8.8-8.8Z"/></svg>Google Play'de indir</span>
+      </a>
+    </li>
+    <li>
+      <a class="app" data-pkg="com.elfdev.namazvakti" href="https://play.google.com/store/apps/details?id=com.elfdev.namazvakti">
+        <div class="row">
+          <img src="icons/com.elfdev.namazvakti.png" alt="" width="68" height="68">
+          <div class="info">
+            <span class="chip" style="--c:#7cf2b0">Yaşam</span>
+            <div class="name">Namaz Vakti: Kıble, Zikir</div>
+            <p class="desc">Namaz vakitleri, kıble pusulası, kaza takibi, hatim planı ve zikirmatik.</p>
+          </div>
+        </div>
+        <span class="cta"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11.2 6.4 8.8-8.8Zm3.6-3.6 2.7 1.5c.8.5.8 1.6 0 2.1l-2.7 1.5L15.9 12l2.6-2.5ZM6.1 2.1l11.2 6.4-2.4 2.4-8.8-8.8Z"/></svg>Google Play'de indir</span>
+      </a>
+    </li>
+    <li>
+      <a class="app" data-pkg="com.elfdev.wave2me" href="https://play.google.com/store/apps/details?id=com.elfdev.wave2me">
+        <div class="row">
+          <img src="icons/com.elfdev.wave2me.png" alt="" width="68" height="68">
+          <div class="info">
+            <span class="chip" style="--c:#ff9cc8">Aile</span>
+            <div class="name">Wave2Me: Yakınını Takip Et</div>
+            <p class="desc">Sevdiklerine her gün soru gönder; cevap gelmezse ve SOS'ta hemen haber al.</p>
+          </div>
+        </div>
+        <span class="cta"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11.2 6.4 8.8-8.8Zm3.6-3.6 2.7 1.5c.8.5.8 1.6 0 2.1l-2.7 1.5L15.9 12l2.6-2.5ZM6.1 2.1l11.2 6.4-2.4 2.4-8.8-8.8Z"/></svg>Google Play'de indir</span>
+      </a>
+    </li>
+  </ul>
+
+  <footer>
+    <a id="dev" href="https://play.google.com/store/apps/dev?id=5848954228948801063">Tüm uygulamaları Google Play'de gör</a>
+    <p style="margin-top:10px">© <span id="y">2026</span> elfdev</p>
+  </footer>
+</main>
+<script>
+  document.getElementById("y").textContent = new Date().getFullYear();
+  // TikTok/Instagram in-app browsers on Android often keep play.google.com inside
+  // the webview. An intent:// link opens the Play Store app directly, and falls
+  // back to the normal web page if the Play Store isn't installed.
+  if (/Android/i.test(navigator.userAgent)) {
+    document.querySelectorAll("a[data-pkg]").forEach(function (a) {
+      var web = a.href;
+      a.href = "intent://details?id=" + a.dataset.pkg +
+        "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
+        encodeURIComponent(web) + ";end";
+    });
+  }
+</script>
+</body>
+</html>
